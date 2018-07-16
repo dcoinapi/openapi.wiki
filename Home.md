@@ -334,17 +334,19 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 }
 ```
 
-##获取用户成交记录
+## 获取用户成交记录
 `Get /open/api/all_trade`
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||symbol||string||`true`||市场标记，例：btcusdt||
-||pageSize||int||false||页面大小||
-||page||int||false||页码||
-||api_key||string||`true`||api_key||
-||sign||string||`true`||签名||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------ | -------- | ------ | ------- |
+| symbol | string | `true` | 市场标记，例：btcusdt |
+| pageSize | int | false | 页面大小 |
+| page | int | false | 页码 |
+| api_key | string | `true` | api_key |
+| sign | string | `true` | 签名 |
+
 >data说明
 
 ```json
@@ -389,15 +391,16 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 }
 ```
 
-##获取K线数据
+## 获取K线数据
 `Get /open/api/get_records`
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||symbol||string||`true`||市场标记，例：btcusdt||
-||period||string||`true`||k线时间刻度，见下||
-||size||int||false||请求出数据量，范围[1,2000] 默认150||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------- | ---------- | --------- | ------ |
+| symbol | string | `true` | 市场标记，例：btcusdt |
+| period | string | `true` | k线时间刻度，见下 |
+| size | int | false | 请求出数据量，范围[1,2000] 默认150 |
 
 - period参数值
  1min
@@ -457,13 +460,15 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 }
 ```
 
-##获取当前行情
+## 获取当前行情
 `Get /open/api/get_ticker`
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||symbol||string||`true`||市场标记，例：btcusdt||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------- | --------- | ------ | ------------ |
+| symbol | string | `true` | 市场标记，例：btcusdt |
+
 >data说明
 
 ```json
@@ -509,14 +514,16 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 }
 ```
 
-##获取行情成交记录
+## 获取行情成交记录
 `Get /open/api/get_trades`
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||symbol||string||`true`||市场标记，例：btcusdt||
-||size||int||false||请求出数据量，范围[1,200] 默认100||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------- | --------- | ----- | -------------- |
+| symbol | string | `true` | 市场标记，例：btcusdt |
+| size | int | false | 请求出数据量，范围[1,200] 默认100 |
+
 >data说明
 
 ```json
@@ -567,9 +574,11 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||symbol||string||`true`||市场标记，例：btcusdt||
-||type||int||`true`||深度类型，step0, step1, step2（合并深度0-2）；step0时，精度最高||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------- | --------- | ---- | -------------- |
+| symbol | string | `true` | 市场标记，例：btcusdt |
+| type | int | `true` | 深度类型，step0, step1, step2（合并深度0-2）；step0时，精度最高 |
+
 >data说明
 
 ```json
@@ -657,16 +666,18 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
     }
 }
 ```
-##获取订单详情
+## 获取订单详情
 `Get /open/api/order_info`
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||symbol||string||`true`||市场标记，例：btcusdt||
-||order_id||int64||`true`||订单ID||
-||api_key||string||`true`||api_key||
-||sign||string||`true`||签名||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------- | ------- | ----- | ----------- |
+| symbol | string | `true` | 市场标记，例：btcusdt |
+| order_id | int64 | `true` | 订单ID |
+| api_key | string | `true` | api_key |
+| sign | string | `true` | 签名 |
+
 >data说明
 
 ```json
@@ -735,9 +746,11 @@ http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 <br>
 >请求参数
 
-||**参数**|| **参数类型**||**必填**||**说明**||
-||api_key||string||`true`||api_key||
-||sign||string||`true`||签名||
+| **参数** |  **参数类型** | **必填** | **说明** |
+| ------ | ------ | ------ | ------- |
+| api_key | string | `true` | api_key |
+| sign | string | `true` | 签名 |
+
 >data说明
 
 ```json
