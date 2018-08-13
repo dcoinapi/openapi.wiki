@@ -1,8 +1,11 @@
 # KlineApi
 ## 请求说明
  
- - 请求地址
-<url>/kline-api/ws
+- 请求地址
+    wss://ws.dcoin.com/kline-api/ws
+- 所有返回数据使用了gzip压缩 
+
+所有返回数据使用了gzip压缩 
 <br>
 
  - 请求参数
