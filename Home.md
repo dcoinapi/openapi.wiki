@@ -1,19 +1,19 @@
 # OpenApi
 
-## 文档
+## Document
 
 * [HttpApi Docs](https://github.com/dcoinapi/openapi/wiki/HttpApi) 
 * [WebSocket Docs](https://github.com/dcoinapi/openapi/wiki/WebSocket)
 * [Python Demo](https://github.com/dcoinapi/openapi/tree/master/REST-Python2.7)
 
 
-## 签名说明
+## Signature description
 
-请求参数按照字典排序，然后以keyvalue的形式拼接成字符串string，最后sign=MD5(string+secretKey)。注意：如果请求参数中value为NULL的
-情况，则在拼接字符串时不计入签名字符串。
->例如：
+The request parameters are sorted by dictionary, then spliced into a string in the form of keyvalue, and then sign=MD5(string+secretKey). Note: If the value of the request parameter is NULL
+In the case, the signature string is not counted when splicing the string.
+>For example
 
-参数如下：
+The parameters are as follows:
 ```
 {
     country = 86;
@@ -22,24 +22,24 @@
     time = 1516007245;
 }
 ```
-拼接完成后：
+After spliced:
 
 ```
 string = country86mobile15882133579password654321zztime1516007278
 sign=MD5(string+secretKey)
 ```
 
-### 请求格式
-- post请求参数采用表单格式提交数据
+### Request format
+- Post request parameters submit data in a form format:
 content-type:application/x-www-form-urlencoded
 
-- get请求格式如下：
+- The get request format is as follows:
 http://url/open/api/get_records?symbol=ltcbtc&period=10min
 
-### 返回格式
+### Return format
 
-| 参数 | 参数类型 | 必有 | 说明 |
+| parameter | type | needed | description |
 | --- | -------- |:---:| ---:|
-| code | int | `true` | 错误码，0为成功，其他失败 |
-| msg | string | `true` | 错误信息 |
-| data | struct | flase | 返回数据，具体见各请求 |
+| code | int | `true` | Error code, 0 is successful, others fail |
+| msg | string | `true` | Error message |
+| data | struct | flase | Return data, see each request |
