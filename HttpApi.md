@@ -38,6 +38,7 @@ sign=MD5(string+secretKey)
 | data | struct | flase | Return data |
 
 ## Create order
+
 `Post /open/api/create_order`
 <br>
 >Request parameter
@@ -71,6 +72,7 @@ sign=MD5(string+secretKey)
 ```
 
 ## Cancel order
+
 `Post /open/api/cancel_order`
 <br>
 >Request parameters
@@ -96,6 +98,7 @@ no data
 ```
 
 ##Query all transaction pairs and precision supported by the system
+
 `Get /open/api/common/symbols`
 <br>
 >Request parameters
@@ -139,6 +142,7 @@ No parameter
 ```
 
 ##Get the user's deal and canceled order
+
 `Get /open/api/all_order`
 <br>
 >Request parameters
@@ -236,6 +240,7 @@ No parameter
 ```
 
 ## Get the orders that the user has not completed or is trading
+
 `Get /open/api/new_order`
 <br>
 >Request parameters
@@ -268,20 +273,20 @@ No parameter
             "fee": fee,
             "age_price": average price,
             "ts": order time (millisecond of timestamp),
-            "tradeList": [  订单成交记录,
+            "tradeList": [  trade list,
                 {
-                    "id":交易id,
-                    "price":成交价格,
-                    "volume":成交数量,
-                    "direction": 主动单方向,
-                    "ts": 成交时间
+                    "id": trade id,
+                    "price": trade price,
+                    "volume": trade volume,
+                    "direction": trade side,
+                    "ts": trade time
                 }
             ]
         }
     ]
 }
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -333,36 +338,37 @@ No parameter
 }
 ```
 
-## 获取用户成交记录
+## Get user's trade list
+
 `Get /open/api/all_trade`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needee** | **description** |
 | ------ | -------- | ------ | ------- |
-| symbol | string | `true` | 市场标记，例：btcusdt |
-| pageSize | int | false | 页面大小 |
-| page | int | false | 页码 |
-| api_key | string | `true` | api_key |
-| sign | string | `true` | 签名 |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
+| pageSize | int | false | Page size |
+| page | int | false | Page number |
+| api_key | string | `true` | Api key |
+| sign | string | `true` | Signature |
 
->data说明
+>data description
 
 ```json
 "data": {
     "count": 293977,
     "resultList": [
         {
-            "id": 交易id,
-            "price": 成交价格,
-            "volume": 成交数量,
-            "direction": 主动单方向,
-            "created_at": 成交时间
+            "id": trade id,
+            "price": trade price,
+            "volume": trade volume,
+            "direction": trade side,
+            "created_at": trade time
         }
     ]
 }
 ```
->返回示例
+>Return example
 
 ```
 {
@@ -390,18 +396,19 @@ No parameter
 }
 ```
 
-## 获取K线数据
+## Get Kline records
+
 `Get /open/api/get_records`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------- | ---------- | --------- | ------ |
 | symbol | string | `true` | 市场标记，例：btcusdt |
 | period | string | `true` | k线时间刻度，见下 |
 | size | int | false | 请求出数据量，范围[1,2000] 默认150 |
 
-- period参数值
+- period value
  1min
 5min
 15min
@@ -415,22 +422,22 @@ No parameter
 1week
 1month
 
->data说明
+>data description
 
 ```json
 "data": [
     {
-        "id": k线id,
-        "amount": 成交总价,
-        "vol": 成交数量,
-        "open": 开盘价格,
-        "close": 收盘价格,
-        "high": 最高价格,
-        "low": 最低价格
+        "id": kline id,
+        "amount": amount,
+        "vol": volume,
+        "open": open price,
+        "close": close price,
+        "high": highest price,
+        "low": lowest price
     }
 ]
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -459,36 +466,37 @@ No parameter
 }
 ```
 
-## 获取当前行情
+## Get current market ticker
+
 `Get /open/api/get_ticker`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------- | --------- | ------ | ------------ |
-| symbol | string | `true` | 市场标记，例：btcusdt |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
 
->data说明
+>data description
 
 ```json
 "data": {
-    "time": 时间,
-    "open": 24小时开盘价,
-    "close":  24小时收盘价，即最新成交价,
-    "high": 最高价,
-    "low": 最低价,
-    "vol": 成交量,
+    "time": time,
+    "open": open price of 24 hours,
+    "close":  close price of 24 hours,
+    "high": highest price,
+    "low": lowest price,
+    "vol": volume,
     "buy": [
-        买一价,
-        买一量
+        first buy price,
+        first buy volume
     ],
     "sell": [
-        卖一价,
-        卖一量
+        first sell price,
+        first sell volume
     ]
 }
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -513,30 +521,31 @@ No parameter
 }
 ```
 
-## 获取行情成交记录
+## Get current market trades
+
 `Get /open/api/get_trades`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------- | --------- | ----- | -------------- |
-| symbol | string | `true` | 市场标记，例：btcusdt |
-| size | int | false | 请求出数据量，范围[1,200] 默认100 |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
+| size | int | false | Request data size, range [1,200] default 100 |
 
->data说明
+>data description
 
 ```json
 "data": [
     {
-        "id": 交易id,
-        "price": 成交价格,
-        "volume": 成交数量,
-        "direction": 主动单方向,
-        "ts": 成交时间
+        "id": trade id,
+        "price": trade price,
+        "volume": trade volume,
+        "direction": trade side,
+        "ts": trade time
     }
 ]
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -568,35 +577,36 @@ No parameter
 }
 ```
 
-##查询买卖盘深度
+## Query market depth of asks and bids
+
 `Get /open/api/market_dept`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------- | --------- | ---- | -------------- |
-| symbol | string | `true` | 市场标记，例：btcusdt |
-| type | int | `true` | 深度类型，step0, step1, step2（合并深度0-2）；step0时，精度最高 |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
+| type | int | `true` | depth type: step0, step1, step2(Merging depth 0-2); The highest precision when step0 |
 
->data说明
+>data description
 
 ```json
 "data": {
-    "asks": [   卖盘
+    "asks": [
         [
-            价格,
-            数量
+            price,
+            volume
         ]
     ],
-    "bids": [   卖盘
+    "bids": [
         [
-            价格,
-            数量
+            price,
+            volume
         ]
     ]
 }
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -626,18 +636,18 @@ No parameter
     }
 }
 ```
-##获取各个币对的最新成交价
+## Get the newest trade price of eath symbol pairs
+
 `Get /open/api/market`
 <br>
->请求参数
+>Request parameters
 
-无
+no parameter
 <br>
->data说明
+>data description
 
-参考示例
 <br>
->返回示例
+>Return example
 
 ```json
 {
@@ -665,48 +675,49 @@ No parameter
     }
 }
 ```
-## 获取订单详情
+## Get the order information
+
 `Get /open/api/order_info`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------- | ------- | ----- | ----------- |
-| symbol | string | `true` | 市场标记，例：btcusdt |
-| order_id | int64 | `true` | 订单ID |
-| api_key | string | `true` | api_key |
-| sign | string | `true` | 签名 |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
+| order_id | int64 | `true` | Order ID |
+| api_key | string | `true` | Api key |
+| sign | string | `true` | Signature |
 
->data说明
+>data description
 
 ```json
 "data": {
     "order_info": {
-        "id": 订单id,
-        "side": 买卖方向,
-        "symbol": 币对标识,
-        "type": 订单类型，1定价 2市价,
-        "price": 价格,
-        "volume": 数量,
-        "status": 订单状态 0初始，1新订单，2已成交，3部分成交，4已取消，5正在取消，6已过期,
-        "deal_volume": 已成交数量,
-        "total_price": 当前成交总价,
-        "fee": 手续费,
-        "age_price": 成交均价,
-        "ts": 下单时间
+        "id": order id,
+        "side": order side,
+        "symbol": symbol,
+        "type": order type: 1.limit order 2.market order
+        "price": price,
+        "volume": volume,
+        "status": order status: 0.init 1.new order 2.deal done 3.part deal 4.canceled 5.cancelling 6.expired
+        "deal_volume": deal volume,
+        "total_price": total price,
+        "fee": fee,
+        "age_price": average price,
+        "ts": order time
     },
-    "trade_list": [ 订单成交记录
+    "trade_list": [
         {
-            "id": 交易id,
-            "price": 成交价格,
-            "volume": 成交数量,
-            "direction": 主动单方向,
-            "ts": 交易时间
+            "id": trade id,
+            "price": trade price,
+            "volume": trade volume,
+            "direction": trade side,
+            "ts": trade time
         }
     ]
 }
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -740,7 +751,8 @@ No parameter
 }
 ```
 
-##查询资产余额
+## Query asset balance 
+
 `Get /open/api/user/account`
 <br>
 >请求参数
@@ -750,20 +762,20 @@ No parameter
 | api_key | string | `true` | api_key |
 | sign | string | `true` | 签名 |
 
->data说明
+>data description
 
 ```json
 "data": {
     "coin_list": [
         {
-            "coin": 币种,
-            "normal": 正常账户剩余资产,
-            "locked": 锁定账户剩余资产
+            "coin": coin,
+            "normal": normal balance,
+            "locked": locked balance
         },
     ]
 }
 ```
->返回示例
+>Return example
 
 ```json
 {
