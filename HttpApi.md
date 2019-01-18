@@ -35,7 +35,7 @@ sign=MD5(string+secretKey)
 | --- | -------- |:---:| ---:|
 | code | int | `true` | Error code, 0 is successful, others fail |
 | msg | string | `true` | Error message |
-| data | struct | flase | Return data, see each request |
+| data | struct | flase | Return data |
 
 ## Create order
 `Post /open/api/create_order`
@@ -44,19 +44,19 @@ sign=MD5(string+secretKey)
 
 | **parameter** |  **type** | **needed** | **description** |
 | -------- | --------- | -------- | ------- |
-| side | string | `true` | Trade direction: BUY,SELL |
+| side | string | `true` | Trade side: BUY,SELL |
 | type | int | `true` | Consignment type, 1:Limit order 2:Market order |
 | volume | float64 | `true` | Purchase quantity (multi-meaning, reuse field)<br>type=1: indicates the number of buy and sell<br>type=2: buy means the total price, sell means the total number |
 | price | float64 | false | Price：type=2：This parameter is not required |
-| symbol | string | `true` | Symbol, for example: ethbtc |
-| api_key | string | `true` | api_key |
-| sign | string | `true` | signature |
+| symbol | string | `true` | Symbol pair, for example: ethbtc |
+| api_key | string | `true` | Api key |
+| sign | string | `true` | Signature |
 
 
 >data description
 ```json
-"data": {	
-	"order_id": order id
+"data": {   
+    "order_id": order id
 }
 ```
 >Return example
@@ -70,23 +70,23 @@ sign=MD5(string+secretKey)
 }
 ```
 
-## 取消订单
+## Cancel order
 `Post /open/api/cancel_order`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------ | --------- | ----- | ------ |
-| order_id | int64 | `true` | 订单ID |
-| symbol | string | `true` | 市场标记，例：ethbtc |
-| api_key | string | `true` | api_key |
-| sign | string | `true` | 签名 |
+| order_id | int64 | `true` | Order ID |
+| symbol | string | `true` | Symbol pair, for example: ethbtc |
+| api_key | string | `true` | Api key |
+| sign | string | `true` | Signature |
 
->data说明
+>data description
 
-无data
+no data
 <br>
->返回示例
+>Return example
 ```json
 {
     "code": 0,
@@ -95,26 +95,26 @@ sign=MD5(string+secretKey)
 }
 ```
 
-##查询系统支持的所有交易对及精度
+##Query all transaction pairs and precision supported by the system
 `Get /open/api/common/symbols`
 <br>
->请求参数
+>Request parameters
 
-无
+No parameter
 <br>
->data说明
+>data description
 ```json
 "data": [
-	{
-		"symbol": 币对标识,
-		"count_coin": 计量货币,
-		"amount_precision":计量货币精度,
-		"base_coin": 计价货币,
-		"price_precision":计价货币精度
-	}
+    {
+        "symbol": symbol pair,
+        "count_coin": measuring currency,
+        "amount_precision": measuring currency precision,
+        "base_coin": valuation currency,
+        "price_precision": valuation currency precision
+    }
 ]
 ```
->返回示例
+>Return example
 ```json
 {
     "code": 0,
@@ -138,52 +138,52 @@ sign=MD5(string+secretKey)
 }
 ```
 
-##获取用户已成交和已取消的委托
+##Get the user's deal and canceled order
 `Get /open/api/all_order`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------- | ---------- | --------- | ------- |
-| symbol | string | `true` | 市场标记，例：btcusdt |
-| pageSize | int | false | 页面大小 |
-| page | int | false | 页码 |
-| api_key | string | `true` | api_key |
-| sign | string | `true` | 签名 |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
+| pageSize | int | false | Page size |
+| page | int | false | Page number |
+| api_key | string | `true` | Api key |
+| sign | string | `true` | Signature |
 
->data说明
+>data description
 
 ```
 "data": {
-	"count": 订单数量,
-	"orderList": [
-		{
-			"id": 订单id,
-			"side": 买卖方向,
-			"symbol": 币对标识,
-			"type": 订单类型，1定价 2市价,
-			"price": 价格,
-			"volume":数量,
-			"status":订单状态 0初始，1新订单，2已成交，3部分成交，4已取消，5正在取消，6已过期,
-			"deal_volume":已成交数量,
-			"total_price":当前成交总价,
-			"fee": 手续费,
-			"age_price": 成交均价,
-			"ts": 下单时间（ms时间戳）,
-			"tradeList": [	订单成交记录,
-				{
-					"id":交易id,
-					"price":成交价格,
-					"volume":成交数量,
-					"direction": 主动单方向,
-					"ts": 成交时间
-				}
-			]
-		}
-	]
+    "count": order count,
+    "orderList": [
+        {
+            "id": order id,
+            "side": trade side,
+            "symbol": symbol pair,
+            "type": order type, 1.limit 2.market,
+            "price": price,
+            "volume": volume,
+            "status": order type 0.init, 1.new order 2.deal done，3.part deal, 4.canceled, 5.cancelling, 6.expired
+            "deal_volume": deal volume,
+            "total_price": total price,
+            "fee": fee,
+            "age_price": average price,
+            "ts": order time (millisecond of timestamp),
+            "tradeList": [  trade list,
+                {
+                    "id": trade id,
+                    "price": trade price,
+                    "volume": trade volume,
+                    "direction": trade side,
+                    "ts": trade time
+                }
+            ]
+        }
+    ]
 }
 ```
->返回示例
+>Return example
 
 ```json
 {
@@ -193,19 +193,19 @@ sign=MD5(string+secretKey)
         "count": 310228,
         "orderList": [
             {
-                "id": 954898,	
-                "side": "BUY",		
-                "symbol": "ltcbtc",		
-                "type": 1,			
-                "price": 0.01308999,	
-                "volume": 0.099999,	
+                "id": 954898,   
+                "side": "BUY",      
+                "symbol": "ltcbtc",     
+                "type": 1,          
+                "price": 0.01308999,    
+                "volume": 0.099999, 
                 "status": 4,
-                "deal_volume": 0,	
-                "total_price": 0,	
-                "fee": 0,		
-                "age_price": 0,		
-                "ts": 152991761733,	
-                "tradeList": []	
+                "deal_volume": 0,   
+                "total_price": 0,   
+                "fee": 0,       
+                "age_price": 0,     
+                "ts": 152991761733, 
+                "tradeList": [] 
             },
             {
                 "id": 954889,
@@ -220,13 +220,13 @@ sign=MD5(string+secretKey)
                 "fee": 0,
                 "age_price": 0.01308899,
                 "ts": 152991757143,
-                "tradeList": [	
+                "tradeList": [  
                     {
-                        "id": 433425,	
-                        "price": 0.01308899,	
-                        "volume": 0.099999,	
-                        "direction": "SELL",	
-                        "ts": 152991757140	
+                        "id": 433425,   
+                        "price": 0.01308899,    
+                        "volume": 0.099999, 
+                        "direction": "SELL",    
+                        "ts": 152991757140  
                     }
                 ]
             }
@@ -235,50 +235,50 @@ sign=MD5(string+secretKey)
 }
 ```
 
-##获取用户未成交或正在成交的委托
+## Get the orders that the user has not completed or is trading
 `Get /open/api/new_order`
 <br>
->请求参数
+>Request parameters
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | ------ | -------- | -------- | ------ |
-| symbol | string | `true` | 市场标记，例：btcusdt |
-| pageSize | int | false | 页面大小 |
-| page | int | false | 页码 |
-| api_key | string | `true` | api_key |
-| sign | string | `true` | 签名 |
+| symbol | string | `true` | Symbol pair, for example: btcusdt |
+| pageSize | int | false | Page size |
+| page | int | false | Page number |
+| api_key | string | `true` | Api key |
+| sign | string | `true` | Signature |
 
 
->data说明
+>data description
 
 ```json
 "data": {
-	"count": 订单数量,
-	"orderList": [
-		{
-			"id": 订单id,
-			"side": 买卖方向,
-			"symbol": 币对标识,
-			"type": 订单类型，1定价 2市价,
-			"price": 价格,
-			"volume":数量,
-			"status":订单状态 0初始，1新订单，2已成交，3部分成交，4已取消，5正在取消，6已过期,
-			"deal_volume":已成交数量,
-			"total_price":当前成交总价,
-			"fee": 手续费,
-			"age_price": 成交均价,
-			"ts": 下单时间（ms时间戳）,
-			"tradeList": [	订单成交记录,
-				{
-					"id":交易id,
-					"price":成交价格,
-					"volume":成交数量,
-					"direction": 主动单方向,
-					"ts": 成交时间
-				}
-			]
-		}
-	]
+    "count": order count,
+    "orderList": [
+        {
+            "id": order id,
+            "side": order side,
+            "symbol": symbol pair,
+            "type": order type, 1.limit order 2.market order
+            "price": price,
+            "volume": volume,
+            "status": order status, 0.init 1.new order 2.deal done 3.part deal 4.canceled 5.cancelling 6.expired
+            "deal_volume": deal volume,
+            "total_price": total price,
+            "fee": fee,
+            "age_price": average price,
+            "ts": order time (millisecond of timestamp),
+            "tradeList": [  订单成交记录,
+                {
+                    "id":交易id,
+                    "price":成交价格,
+                    "volume":成交数量,
+                    "direction": 主动单方向,
+                    "ts": 成交时间
+                }
+            ]
+        }
+    ]
 }
 ```
 >返回示例
@@ -291,19 +291,19 @@ sign=MD5(string+secretKey)
         "count": 10,
         "orderList": [
             {
-                "id": 955007,		
-                "side": "SELL",		
-                "symbol": "ltcbtc",		
-                "type": 1,			
-                "price": 0.01308099,	
-                "volume": 0.099999,	
-                "status": 1,	
-                "deal_volume": 0,	
-                "total_price": 0,		
-                "fee": 0,		
-                "age_price": 0,		
-                "ts": 152991812844,	
-                "tradeList": []		
+                "id": 955007,       
+                "side": "SELL",     
+                "symbol": "ltcbtc",     
+                "type": 1,          
+                "price": 0.01308099,    
+                "volume": 0.099999, 
+                "status": 1,    
+                "deal_volume": 0,   
+                "total_price": 0,       
+                "fee": 0,       
+                "age_price": 0,     
+                "ts": 152991812844, 
+                "tradeList": []     
             },
             {
                 "id": 954889,
@@ -320,11 +320,11 @@ sign=MD5(string+secretKey)
                 "ts": 152991757143,
                 "tradeList": [
                     {
-                        "id": 433425,		
-                        "price": 0.01308899,	
-                        "volume": 0.099999,	
-                        "direction": "SELL",	
-                        "ts": 152991757140	
+                        "id": 433425,       
+                        "price": 0.01308899,    
+                        "volume": 0.099999, 
+                        "direction": "SELL",    
+                        "ts": 152991757140  
                     }
                 ]
             }
@@ -372,11 +372,11 @@ sign=MD5(string+secretKey)
         "count": 293977,
         "resultList": [
             {
-                "id": 294020,		
-                "price": 0.01641,		
-                "volume": 0.01,			
-                "direction": "BUY",		
-                "created_at": 152674785388	
+                "id": 294020,       
+                "price": 0.01641,       
+                "volume": 0.01,         
+                "direction": "BUY",     
+                "created_at": 152674785388  
             },
             {
                 "id": 294019,
@@ -438,13 +438,13 @@ sign=MD5(string+secretKey)
     "msg": "success",
     "data": [
         {
-            "id": 1529920380,		
-            "amount": 10.21281696,	
-            "vol": 1.2987000000000002,	
-            "open": 7.8649,		
-            "close": 7.8653,		
-            "high": 7.8674,		
-            "low": 7.8614		
+            "id": 1529920380,       
+            "amount": 10.21281696,  
+            "vol": 1.2987000000000002,  
+            "open": 7.8649,     
+            "close": 7.8653,        
+            "high": 7.8674,     
+            "low": 7.8614       
         },
         {
             "id": 1529920440,
@@ -495,19 +495,19 @@ sign=MD5(string+secretKey)
     "code": 0,
     "msg": "success",
     "data": {
-        "time": 1529920938122,		
-        "open": "9.3090",		
-        "close": "7.9059",		
-        "high": "9.3090",			
-        "low": "7.6399",		
-        "vol": "37741.0180",		
+        "time": 1529920938122,      
+        "open": "9.3090",       
+        "close": "7.9059",      
+        "high": "9.3090",           
+        "low": "7.6399",        
+        "vol": "37741.0180",        
         "buy": [
-            "7.9017",			
-            "0.0999"			
+            "7.9017",           
+            "0.0999"            
         ],
         "sell": [
-            "7.9059",			
-            "0.0999"			
+            "7.9059",           
+            "0.0999"            
         ]
     }
 }
@@ -544,11 +544,11 @@ sign=MD5(string+secretKey)
     "msg": "success",
     "data": [
         {
-            "id": 3103714,		
-            "price": 7.8946,	
-            "volume": 0.0999,		
-            "direction": "SELL",		
-            "ts": 1529921032304		
+            "id": 3103714,      
+            "price": 7.8946,    
+            "volume": 0.0999,       
+            "direction": "SELL",        
+            "ts": 1529921032304     
         },
         {
             "id": 3103713,
@@ -582,13 +582,13 @@ sign=MD5(string+secretKey)
 
 ```json
 "data": {
-    "asks": [	卖盘
+    "asks": [   卖盘
         [
             价格,
             数量
         ]
     ],
-    "bids": [	卖盘
+    "bids": [   卖盘
         [
             价格,
             数量
@@ -603,20 +603,20 @@ sign=MD5(string+secretKey)
     "code": 0,
     "msg": "success",
     "data": {
-        "asks": [			
+        "asks": [           
             [
-                9.3119,		
-                25.2012		
+                9.3119,     
+                25.2012     
             ],
             [
                 9.3121,
                 93.2897
             ]
         ],
-        "bids": [			
+        "bids": [           
             [
-                8.12,		
-                0.2997		
+                8.12,       
+                0.2997      
             ],
             [
                 8.1199,
@@ -695,7 +695,7 @@ sign=MD5(string+secretKey)
         "age_price": 成交均价,
         "ts": 下单时间
     },
-    "trade_list": [	订单成交记录
+    "trade_list": [ 订单成交记录
         {
             "id": 交易id,
             "price": 成交价格,
@@ -714,26 +714,26 @@ sign=MD5(string+secretKey)
     "msg": "success",
     "data": {
         "order_info": {
-            "id": 900,			
-            "side": "BUY",		
-            "symbol": "ltcbtc",		
-            "type": 1,		
-            "price": 0.017006,		
-            "volume": 0.01,		
-            "status": 2,			
-            "deal_volume": 0.01,		
-            "total_price": 0.00017006,	
-            "fee": 0,			
-            "age_price": 0.017006,	
-            "ts": 152401889365		
+            "id": 900,          
+            "side": "BUY",      
+            "symbol": "ltcbtc",     
+            "type": 1,      
+            "price": 0.017006,      
+            "volume": 0.01,     
+            "status": 2,            
+            "deal_volume": 0.01,        
+            "total_price": 0.00017006,  
+            "fee": 0,           
+            "age_price": 0.017006,  
+            "ts": 152401889365      
         },
-        "trade_list": [			
+        "trade_list": [         
             {
-                "id": 442,			
-                "price": 0.017006,		
-                "volume": 0.01,		
-                "direction": "SELL",	
-                "ts": 152401889435	
+                "id": 442,          
+                "price": 0.017006,      
+                "volume": 0.01,     
+                "direction": "SELL",    
+                "ts": 152401889435  
             }
         ]
     }
@@ -772,9 +772,9 @@ sign=MD5(string+secretKey)
     "data": {
         "coin_list": [
             {
-                "coin": "btc",				
-                "normal": 9998982.75249555,	
-                "locked": 1012.2169556020048		
+                "coin": "btc",              
+                "normal": 9998982.75249555, 
+                "locked": 1012.2169556020048        
             },
             {
                 "coin": "eth",
