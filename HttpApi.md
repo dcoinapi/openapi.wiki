@@ -41,7 +41,7 @@ sign=MD5(string+secretKey)
 
 `Post /open/api/create_order`
 <br>
->Request parameter
+>Request parameters
 
 | **parameter** |  **type** | **needed** | **description** |
 | -------- | --------- | -------- | ------- |
