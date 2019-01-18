@@ -31,10 +31,10 @@ sign=MD5(string+secretKey)
 
 ### Request format
 - Post request parameters submit data in a form format:
-* content-type:application/x-www-form-urlencoded
+- `content-type:application/x-www-form-urlencoded`
 
 - The get request format is as follows:
-* http://url/open/api/get_records?symbol=ltcbtc&period=10min
+- `http://url/open/api/get_records?symbol=ltcbtc&period=10min`
 
 ### Return format
 
