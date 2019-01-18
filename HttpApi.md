@@ -1,13 +1,12 @@
 # OpenApi
 
-## 说明
+## Description
 
-### 签名
-请求参数按照字典排序，然后以keyvalue的形式拼接成字符串string，最后sign=MD5(string+secretKey)。注意：如果请求参数中value为NULL的
-情况，则在拼接字符串时不计入签名字符串。
->例如：
+### Signature
+The request parameters are sorted by dictionary, then spliced into a string in the form of keyvalue, and then sign=MD5(string+secretKey). Note: If the value of the request parameter is NULL In the case, the signature string is not counted when splicing the string.
+>For example
 
-参数如下：
+The parameters are as follows:
 ```
 {
     country = 86;
@@ -16,55 +15,55 @@
     time = 1516007245;
 }
 ```
-拼接完成后：
+After spliced:
 
 ```
 string = country86mobile15882133579password654321zztime1516007278
 sign=MD5(string+secretKey)
 ```
 
-### 请求格式
-- post请求参数采用表单格式提交数据
-content-type:application/x-www-form-urlencoded
+### Request format
+- Post request parameters submit data in a form format: 
+- content-type:application/x-www-form-urlencoded
 
-- get请求格式如下：
-http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
+- The get request format is as follows:
+- http://192.168.50.27:7654/open/api/get_records?symbol=ltcbtc&period=10min
 
-### 返回格式
+### Return format
 
-| 参数 | 参数类型 | 必有 | 说明 |
+| parameter | type | needed | description |
 | --- | -------- |:---:| ---:|
-| code | int | `true` | 错误码，0为成功，其他失败 |
-| msg | string | `true` | 错误信息 |
-| data | struct | flase | 返回数据，具体见各请求 |
+| code | int | `true` | Error code, 0 is successful, others fail |
+| msg | string | `true` | Error message |
+| data | struct | flase | Return data, see each request |
 
-## 创建订单
+## Create order
 `Post /open/api/create_order`
 <br>
->请求参数
+>Request parameter
 
-| **参数** |  **参数类型** | **必填** | **说明** |
+| **parameter** |  **type** | **needed** | **description** |
 | -------- | --------- | -------- | ------- |
-| side | string | `true` | 买卖方向BUY,SELL |
-| type | int | `true` | 挂单类型，1:限价委托、2:市价委托 |
-| volume | float64 | `true` | 购买数量（多义，复用字段）<br>type=1:表示买卖数量<br>type=2:买则表示总价格，卖表示总个数 |
-| price | float64 | false | 委托单价：type=2：不需要此参数 |
-| symbol | string | `true` | 市场标记，例：ethbtc |
+| side | string | `true` | Trade direction: BUY,SELL |
+| type | int | `true` | Consignment type, 1:Limit order 2:Market order |
+| volume | float64 | `true` | Purchase quantity (multi-meaning, reuse field)<br>type=1: indicates the number of buy and sell<br>type=2: buy means the total price, sell means the total number |
+| price | float64 | false | Price：type=2：This parameter is not required |
+| symbol | string | `true` | Symbol, for example: ethbtc |
 | api_key | string | `true` | api_key |
-| sign | string | `true` | 签名 |
+| sign | string | `true` | signature |
 
 
->data说明
+>data description
 ```json
 "data": {	
-	"order_id":创建的订单id
+	"order_id": order id
 }
 ```
->返回示例
+>Return example
 ```json
 {
     "code": 0,
-    "msg": “success",
+    "msg": "success",
     "data": {
         "order_id": 954582
     }
