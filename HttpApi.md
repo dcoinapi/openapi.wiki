@@ -97,7 +97,7 @@ no data
 }
 ```
 
-##Query all transaction pairs and precision supported by the system
+## Query all transaction pairs and precision supported by the system
 
 `Get /open/api/common/symbols`
 <br>
@@ -141,7 +141,7 @@ No parameter
 }
 ```
 
-##Get the user's deal and canceled order
+## Get the user's deal and canceled order
 
 `Get /open/api/all_order`
 <br>
@@ -675,6 +675,7 @@ no parameter
     }
 }
 ```
+
 ## Get the order information
 
 `Get /open/api/order_info`
