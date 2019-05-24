@@ -587,7 +587,7 @@ No parameter
 | **parameter** |  **type** | **needed** | **description** |
 | ------- | --------- | ---- | -------------- |
 | symbol | string | `true` | Symbol pair, for example: btcusdt |
-| type | int | `true` | depth type: step0, step1, step2(Merging depth 0-2); The highest precision when step0 |
+| type | string | `true` | depth type: step0, step1, step2(Merging depth 0-2); The highest precision when step0 |
 
 >data description
 
