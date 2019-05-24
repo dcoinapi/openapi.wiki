@@ -1,7 +1,8 @@
 # OpenApi
 
 ## Description
-
+### request url
+https://openapi.dcoin.com/open/api
 ### Signature
 The request parameters are sorted by dictionary, then spliced into a string in the form of keyvalue, and then sign=MD5(string+secretKey). Note: If the value of the request parameter is NULL In the case, the signature string is not counted when splicing the string.
 >For example
