@@ -2,7 +2,7 @@
 ## Request description
  
 - request address
-    wss://ws.dcoin.com/kline-api/ws
+    wss://ws.dcoin.com/kline-api/ws (wss://ws.dcoinpro.com/kline-api/ws for china user)
 - All returned data uses gzip compression
 
 <br>
